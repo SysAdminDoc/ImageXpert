@@ -1,0 +1,27 @@
+ImageXpert rendering prompts
+
+Project description: ImageXpert is a private, browser-based reverse image search workspace. It analyzes files locally, supports batch and short-video review, and prepares a reviewable queue for 12 external search engines.
+
+Minimal icon
+
+Create a minimal logo mark for ImageXpert using four precise image-frame corners and a short traced path between an origin tile and a resolved point. Use disciplined geometric spacing, strong negative space, and a silhouette that remains readable from 16 to 128 pixels. Palette: deep navy, ice white, and one mint accent. No text, camera body, magnifying glass, eye symbol, sparkle, mascot, or full-canvas background plate.
+
+App icon
+
+Create a restrained commercial app mark for ImageXpert. Build a compact visual investigation symbol from an open image frame, one source node, and one destination node connected by a clean trace. It should feel precise and calm, not playful or forensic-military. Use flat geometry with deep navy, ice white, and mint. No text, platform mask, full-canvas square, glossy 3D finish, or decorative clutter.
+
+Wordmark
+
+Create a custom wordmark for the exact text "ImageXpert". Use a modern geometric sans-serif with a subtle distinction between "Image" and "Xpert". Integrate one small Source Trace detail without reducing readability. Keep the result suitable for a README header and a compact application header. Palette: deep navy or ice white for the base lettering with one mint accent. No slogan, extra characters, trademarked visual language, or background plate.
+
+Emblem
+
+Create a compact emblem for ImageXpert using open crop-frame corners, an origin tile, and a single resolved point. The mark should look credible beside security and research software without using a shield, seal, camera, eye, or law-enforcement motif. Use simple flat shapes, controlled line weight, deep navy, ice white, and mint. No text or full-canvas container.
+
+Abstract mark
+
+Create an abstract symbol for ImageXpert that expresses following one visual clue back to its source. Use two unequal nodes, one deliberate path, and open framing geometry. The silhouette must work in one color before color is applied. Avoid magnifying glasses, lenses, cameras, eyes, fingerprints, sparkles, and generic aperture blades.
+
+Output requirement for every direction
+
+Deliver a 1024 by 1024 PNG in RGBA format with a real alpha channel. Everything outside the mark must have alpha 0. Do not render a checkerboard, white background, dark background, shadow rectangle, texture, watermark, mockup, or simulated transparency. Preserve a native vector master with clean editable paths.

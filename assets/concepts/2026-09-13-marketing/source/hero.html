@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1600, initial-scale=1">
+  <title>ImageXpert marketing hero</title>
+  <!-- evergreen:no-release-number -->
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1600px; height: 900px; margin: 0; overflow: hidden; }
+    body {
+      color: #f3f6f4;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 72% 45%, rgba(53, 233, 173, 0.13), transparent 38%),
+        linear-gradient(135deg, #071015 0%, #0a151b 58%, #071015 100%);
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(rgba(104, 139, 154, 0.26) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(104, 139, 154, 0.26) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(90deg, black, transparent 64%);
+    }
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 560px 1fr;
+      gap: 54px;
+      padding: 82px 70px 68px 78px;
+    }
+    .copy { display: flex; flex-direction: column; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 78px; }
+    .brand img { width: 66px; height: 66px; filter: drop-shadow(0 0 22px rgba(53, 233, 173, 0.2)); }
+    .brand-name { font-size: 31px; font-weight: 760; letter-spacing: -1px; }
+    .brand-name span { color: #35e9ad; }
+    .eyebrow {
+      color: #35e9ad;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: 2.4px;
+      margin: 0 0 20px;
+    }
+    h1 {
+      font-size: 66px;
+      line-height: 0.99;
+      letter-spacing: -3.2px;
+      margin: 0;
+      max-width: 550px;
+    }
+    .lede {
+      color: #b8c8d0;
+      font-size: 23px;
+      line-height: 1.5;
+      margin: 30px 0 34px;
+      max-width: 520px;
+    }
+    .chips { display: grid; grid-template-columns: repeat(2, max-content); gap: 12px; }
+    .chip {
+      padding: 11px 14px;
+      color: #dce8ec;
+      background: rgba(17, 30, 39, 0.88);
+      border: 1px solid #314955;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .chip strong { color: #35e9ad; font-weight: 800; }
+    .address {
+      margin-top: auto;
+      color: #7f9aa6;
+      font-size: 16px;
+      letter-spacing: 0.15px;
+    }
+    .product {
+      align-self: center;
+      width: 862px;
+      padding: 12px;
+      background: rgba(11, 23, 30, 0.92);
+      border: 1px solid #31505d;
+      border-radius: 12px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(53, 233, 173, 0.04);
+      transform: translateY(4px);
+    }
+    .browser-bar {
+      height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 13px;
+      border-bottom: 1px solid #223943;
+    }
+    .browser-dot { width: 10px; height: 10px; border-radius: 50%; background: #35515e; }
+    .browser-dot.active { background: #35e9ad; }
+    .browser-title { margin-left: 9px; color: #91a8b2; font-size: 13px; }
+    .product img {
+      display: block;
+      width: 836px;
+      height: 523px;
+      object-fit: cover;
+      object-position: top left;
+      border-radius: 0 0 8px 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="copy">
+      <div class="brand">
+        <img src="../../../marketing/brand-mark.svg" alt="">
+        <div class="brand-name">Image<span>Xpert</span></div>
+      </div>
+      <p class="eyebrow">PRIVATE VISUAL INVESTIGATION</p>
+      <h1>Find the source.<br>Keep control of the file.</h1>
+      <p class="lede">A browser-based reverse image search workspace that keeps local analysis on your device and opens only the engines you choose.</p>
+      <div class="chips">
+        <div class="chip"><strong>Local-only</strong> by default</div>
+        <div class="chip">12 search engines</div>
+        <div class="chip">No account</div>
+        <div class="chip">Installable PWA</div>
+      </div>
+      <div class="address">sysadmindoc.github.io/ImageXpert</div>
+    </section>
+    <section class="product" aria-label="ImageXpert workspace preview">
+      <div class="browser-bar">
+        <span class="browser-dot active"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+        <span class="browser-title">ImageXpert workspace</span>
+      </div>
+      <img src="../captures/final-workspace.png" alt="ImageXpert reverse image search workspace">
+    </section>
+  </main>
+</body>
+</html>

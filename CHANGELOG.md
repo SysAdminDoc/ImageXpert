@@ -4,7 +4,16 @@ All notable changes to ImageXpert will be documented in this file.
 
 ## Unreleased
 
-## [v1.3.0] - 2026-07-29
+## [v1.3.1] (2026-09-13)
+
+- Rebuilt the README around a single evergreen hero, real product captures, direct launch links, and a clearer privacy model.
+- Replaced the busy camera illustration with the Source Trace identity after reviewing five native-vector directions at extension size.
+- Added a dated concept archive containing the original materials, every identity option, capture evidence, rendering prompts, and selected masters.
+- Reworked local packaging to produce portable ZIP paths, a verified CRX3 companion, a versioned userscript, and SHA-256 checksums.
+- Declared that the Firefox companion collects no data and aligned its minimum version with Firefox's built-in consent manifest support.
+- Removed the hosted build workflow. Tests, packaging, browser checks, and release verification now run locally.
+
+## [v1.3.0] (2026-07-29)
 
 - Reimagined the app as a responsive visual-investigation workbench with a dominant intake canvas, visible local-only guardrail, compact engine control rail, and clearer URL-search hierarchy.
 - Added one-hour hosted-link expiry metadata, safe legacy handling, and reselect/manual recovery instead of redispatching stale URLs.
@@ -27,7 +36,7 @@ All notable changes to ImageXpert will be documented in this file.
 - Added bounded local pHash/dHash duplicate grouping with configurable Hamming thresholds and explicit advisory-only review while retaining automatic exact deduplication.
 - Consolidated version/theme/icon metadata, aligned the PWA shell with the current palette, and replaced duplicate 1024px payloads with validated 16/32/48/128 and 32/192/512 assets.
 
-## [v1.2.0] - 2026-07-25
+## [v1.2.0] (2026-07-25)
 
 - Canonicalized the application on `index.html` with a legacy URL redirect.
 - Added schema-versioned, corruption-tolerant settings and bounded history migration.
@@ -48,7 +57,7 @@ All notable changes to ImageXpert will be documented in this file.
 - Added safe custom-engine manifest import/export with preview, HTTPS-only schema validation, and rollback.
 - Added local file metadata and an optional local C2PA inspection adapter with non-authenticity status wording.
 
-## [v1.1.0] - 2026-06-27
+## [v1.1.0] (2026-06-27)
 
 - Added expanded reverse-search engine coverage for ASCII2D, TraceMoe, PimEyes, and IQDB variants.
 - Added batch image dispatch and video keyframe extraction.
@@ -61,12 +70,12 @@ All notable changes to ImageXpert will be documented in this file.
 - Added PWA manifest and offline service worker shell.
 - Removed modal confirmation/alert flows from the app and companion script.
 
-## [v1.0.0] - 2026-06-26
+## [v1.0.0] (2026-06-26)
 
 - Added initial static reverse image search hub.
 - Added userscript update and download URLs.
 
-## Roadmap archive — 2026-08-10 — ROADMAP.md
+## Roadmap archive: 2026-08-10 (ROADMAP.md)
 
 <details>
 <summary>Original roadmap snapshot</summary>
@@ -78,13 +87,13 @@ Core roadmap baseline was empty before this research pass. True blockers are tra
 
 ## Research-Driven Additions
 
-### P0 — Now
+### P0: Now
 
-### P1 — Next
+### P1: Next
 
-### P2 — Later
+### P2: Later
 
-### P3 — Under Consideration
+### P3: Under Consideration
 ```
 
 </details>

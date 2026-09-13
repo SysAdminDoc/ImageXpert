@@ -3,6 +3,7 @@ dist/
 *.bak
 .env
 *.log
+.signing/
 CLAUDE.md
 
 # Markdown files local-only (except README)

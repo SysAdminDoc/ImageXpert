@@ -66,7 +66,10 @@ test('browser manifests share version, localization, and least privilege', () =>
     assert.deepEqual(firefox.permissions, ['contextMenus']);
     assert.equal(chrome.background.service_worker, 'background.js');
     assert.deepEqual(firefox.background.scripts, ['background.js']);
-    assert.equal(firefox.browser_specific_settings.gecko.strict_min_version, '121.0');
+    assert.equal(firefox.browser_specific_settings.gecko.strict_min_version, '142.0');
+    assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, {
+        required: ['none']
+    });
     assert.equal(chrome.default_locale, 'en');
     assert.equal(firefox.default_locale, 'en');
 });

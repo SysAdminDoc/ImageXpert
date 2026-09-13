@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ImageXpert Source Trace identity direction</title>
+  <desc id="desc">Four precise image-frame corners surround a traced diagonal path and source point.</desc>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M176 88H88v88M336 88h88v88M88 336v88h88M424 336v88h-88" stroke="#071015" stroke-width="52"/>
+    <path d="M176 88H88v88M336 88h88v88M88 336v88h88M424 336v88h-88" stroke="#eafcff" stroke-width="24"/>
+    <path d="M168 344 344 168" stroke="#071015" stroke-width="66"/>
+    <path d="M168 344 344 168" stroke="#35e9ad" stroke-width="34"/>
+  </g>
+  <rect x="130" y="306" width="76" height="76" rx="12" fill="#071015"/>
+  <rect x="144" y="320" width="48" height="48" rx="6" fill="#eafcff"/>
+  <circle cx="344" cy="168" r="50" fill="#071015"/>
+  <circle cx="344" cy="168" r="27" fill="#35e9ad"/>
+</svg>

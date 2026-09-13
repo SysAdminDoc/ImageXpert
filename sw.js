@@ -1,4 +1,4 @@
-const CACHE_NAME = 'imagexpert-v1.3.0';
+const CACHE_NAME = 'imagexpert-v1.3.1';
 const OFFLINE_ASSETS = Object.freeze([
   './',
   './index.html',

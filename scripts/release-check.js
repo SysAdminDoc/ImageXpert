@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -28,7 +29,7 @@ function zipEntries(file) {
         const nameLength = buffer.readUInt16LE(offset + 28);
         const extraLength = buffer.readUInt16LE(offset + 30);
         const commentLength = buffer.readUInt16LE(offset + 32);
-        entries.push(buffer.subarray(offset + 46, offset + 46 + nameLength).toString('utf8').replaceAll('\\', '/'));
+        entries.push(buffer.subarray(offset + 46, offset + 46 + nameLength).toString('utf8'));
         offset += 45 + nameLength + extraLength + commentLength;
     }
     return entries;
@@ -38,6 +39,16 @@ function pngDimensions(file) {
     const buffer = fs.readFileSync(path.join(root, file));
     assert.equal(buffer.subarray(1, 4).toString('ascii'), 'PNG', `${file} is not a PNG`);
     return [buffer.readUInt32BE(16), buffer.readUInt32BE(20)];
+}
+
+function pngColorType(file) {
+    const buffer = fs.readFileSync(path.join(root, file));
+    assert.equal(buffer.subarray(1, 4).toString('ascii'), 'PNG', `${file} is not a PNG`);
+    return buffer.readUInt8(25);
+}
+
+function occurrences(value, needle) {
+    return value.split(needle).length - 1;
 }
 
 check('version strings are synchronized', () => {
@@ -50,7 +61,7 @@ check('version strings are synchronized', () => {
     assert.match(userscript, new RegExp(`@version\\s+${version.replaceAll('.', '\\.')}`));
     assert.match(userscript, new RegExp(`MEDIAHUNTER_VERSION = '${version.replaceAll('.', '\\.')}'`));
     assert.match(read('sw.js'), new RegExp(`imagexpert-v${version.replaceAll('.', '\\.')}`));
-    assert.match(read('README.md'), new RegExp(`version-${expected.replaceAll('-', '--')}-blue`));
+    assert.match(read('README.md'), new RegExp(`version-${expected.replaceAll('-', '--')}-[a-z0-9]+`, 'i'));
     assert.match(read('CHANGELOG.md'), new RegExp(`## \\[${expected.replaceAll('.', '\\.')}\\]`));
 });
 
@@ -74,12 +85,46 @@ check('branding and metadata reference shipped assets only', () => {
         const file = `extension/icons/icon-${size}.png`;
         assert.deepEqual(pngDimensions(file), [size, size], `${file} dimensions drifted`);
     }
+    for (const file of [
+        'assets/marketing/brand-mark.png',
+        'icons/icon-32.png',
+        'icons/icon-192.png',
+        'icons/icon-512.png',
+        'extension/icons/icon-16.png',
+        'extension/icons/icon-32.png',
+        'extension/icons/icon-48.png',
+        'extension/icons/icon-128.png'
+    ]) {
+        assert.equal(pngColorType(file), 6, `${file} must be a true RGBA PNG`);
+    }
+    assert.equal(read('icons/icon.svg'), read('assets/concepts/2026-09-13-marketing/identity-review/selected-master.svg'));
+    assert.equal(read('icons/icon.svg'), read('assets/marketing/brand-mark.svg'));
+    assert.match(read('app.css'), /url\('\.\/icons\/icon-32\.png'\)/);
     assert.deepEqual(pwa.icons.map(({ src, sizes }) => [src, sizes]), [
         ['icons/icon-192.png', '192x192'],
         ['icons/icon-512.png', '512x512']
     ]);
     assert.equal(fs.existsSync(path.join(root, 'icon.png')), false, 'legacy root icon should not be shipped');
     assert.equal(fs.existsSync(path.join(root, 'extension/icon.png')), false, 'legacy extension icon should not be shipped');
+});
+
+check('README marketing visuals are evergreen and referenced once', () => {
+    const readme = read('README.md');
+    const hero = 'assets/marketing/hero.png';
+    assert.equal(readme.split(/\r?\n/)[0], `![ImageXpert private reverse image search workspace](${hero})`);
+    assert.equal(occurrences(readme, hero), 1, 'README must reference the hero exactly once');
+    assert.deepEqual(pngDimensions(hero), [1600, 900]);
+    for (const screenshot of [
+        'assets/screenshots/analysis.png',
+        'assets/screenshots/dispatch-queue.png',
+        'assets/screenshots/history-settings.png'
+    ]) {
+        assert.equal(occurrences(readme, screenshot), 1, `${screenshot} must appear once in README`);
+        assert.deepEqual(pngDimensions(screenshot), [1600, 1000]);
+    }
+    const heroSource = read('assets/concepts/2026-09-13-marketing/source/hero.html');
+    assert.match(heroSource, /evergreen:no-release-number/);
+    assert.doesNotMatch(heroSource, /v\d+\.\d+/i, 'hero source must not contain a release number');
 });
 
 check('PWA and extension security contracts are valid', () => {
@@ -109,6 +154,10 @@ check('PWA and extension security contracts are valid', () => {
     assert.equal(JSON.parse(read('extension/_locales/en/messages.json')).extensionName.message, 'ImageXpert Companion');
     assert.equal(JSON.parse(read('extension/_locales/es/messages.json')).extensionName.message, 'Complemento ImageXpert');
     assert.deepEqual(extension.permissions, ['contextMenus']);
+    const firefox = JSON.parse(read('extension/manifest.firefox.json'));
+    assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, {
+        required: ['none']
+    });
     assert.deepEqual(extension.icons, {
         16: 'icons/icon-16.png',
         32: 'icons/icon-32.png',
@@ -204,16 +253,19 @@ check('help is task-oriented and derived from engine capabilities', () => {
     assert.match(read('tests/browser-smoke.js'), /Biometric intent/);
 });
 
-check('CI builds and validates unsigned release artifacts deterministically', () => {
-    const workflow = read('.github/workflows/ci.yml');
-    assert.match(workflow, /runs-on: windows-latest/);
-    assert.match(workflow, /node-version: 22\.18\.0/);
-    assert.match(workflow, /run: npm run package/);
-    assert.match(workflow, /run: npm test/);
-    assert.match(workflow, /uses: actions\/upload-artifact@v4/);
+check('local release packaging is deterministic and leaves no hosted workflow', () => {
+    const workflowDirectory = path.join(root, '.github', 'workflows');
+    const workflows = fs.existsSync(workflowDirectory)
+        ? fs.readdirSync(workflowDirectory).filter((name) => !name.startsWith('.'))
+        : [];
+    assert.deepEqual(workflows, []);
     const browserSmoke = read('tests/browser-smoke.js');
     assert.doesNotMatch(browserSmoke, /litterbox\.catbox\.moe\/resources\/internals/);
-    assert.match(read('scripts/package.ps1'), /New-Item -ItemType Directory -Path \$dist -Force/);
+    const packaging = read('scripts/package.ps1');
+    assert.match(packaging, /System32\\tar\.exe/);
+    assert.doesNotMatch(packaging, /Compress-Archive/);
+    assert.match(read('package.json'), /scripts\/package-crx\.mjs/);
+    assert.match(read('package.json'), /scripts\/write-checksums\.mjs/);
 });
 
 check('engine and external URL schemes are HTTPS', () => {
@@ -228,11 +280,21 @@ check('release archives match the current version and allowlists', () => {
     const edgeZip = path.join(root, 'dist', `ImageXpert-Edge-${expected}.zip`);
     const firefoxZip = path.join(root, 'dist', `ImageXpert-Firefox-${expected}.zip`);
     const siteZip = path.join(root, 'dist', `ImageXpert-${expected}-site.zip`);
+    const crx = path.join(root, 'dist', `ImageXpert-Chrome-${expected}.crx`);
+    const userscript = path.join(root, 'dist', `MediaHunter-Lite-${expected}.user.js`);
+    const checksums = path.join(root, 'dist', `ImageXpert-${expected}-checksums.txt`);
     assert.equal(fs.existsSync(chromeZip), true, `missing ${path.basename(chromeZip)}`);
     assert.equal(fs.existsSync(edgeZip), true, `missing ${path.basename(edgeZip)}`);
     assert.equal(fs.existsSync(firefoxZip), true, `missing ${path.basename(firefoxZip)}`);
     assert.equal(fs.existsSync(siteZip), true, `missing ${path.basename(siteZip)}`);
-    assert.deepEqual(zipEntries(chromeZip).sort(), [
+    assert.equal(fs.existsSync(crx), true, `missing ${path.basename(crx)}`);
+    assert.equal(fs.existsSync(userscript), true, `missing ${path.basename(userscript)}`);
+    assert.equal(fs.existsSync(checksums), true, `missing ${path.basename(checksums)}`);
+    const filesIn = (archive) => zipEntries(archive).filter((entry) => !entry.endsWith('/'));
+    for (const archive of [chromeZip, edgeZip, firefoxZip, siteZip]) {
+        assert.deepEqual(zipEntries(archive).filter((entry) => entry.includes('\\')), [], `${path.basename(archive)} has backslash paths`);
+    }
+    assert.deepEqual(filesIn(chromeZip).sort(), [
         '_locales/en/messages.json',
         '_locales/es/messages.json',
         'background.js',
@@ -242,11 +304,12 @@ check('release archives match the current version and allowlists', () => {
         'icons/icon-128.png',
         'manifest.json'
     ].sort());
-    assert.deepEqual(zipEntries(edgeZip).sort(), zipEntries(chromeZip).sort());
-    assert.deepEqual(zipEntries(firefoxZip).sort(), zipEntries(chromeZip).sort());
-    const firefoxManifestEntry = zipEntries(firefoxZip).find((entry) => entry === 'manifest.json');
+    assert.deepEqual(filesIn(edgeZip).sort(), filesIn(chromeZip).sort());
+    assert.deepEqual(filesIn(firefoxZip).sort(), filesIn(chromeZip).sort());
+    const firefoxManifestEntry = filesIn(firefoxZip).find((entry) => entry === 'manifest.json');
     assert.equal(firefoxManifestEntry, 'manifest.json');
-    assert.deepEqual(zipEntries(siteZip).sort(), [
+    assert.deepEqual(filesIn(siteZip).sort(), [
+        'CHANGELOG.md',
         'ImageXpert.html',
         'LICENSE',
         'MediaHunter_Lite.user.js',
@@ -254,7 +317,12 @@ check('release archives match the current version and allowlists', () => {
         'app-core.js',
         'app.css',
         'app.js',
-        'extension/_locales/',
+        'assets/marketing/brand-mark.png',
+        'assets/marketing/brand-mark.svg',
+        'assets/marketing/hero.png',
+        'assets/screenshots/analysis.png',
+        'assets/screenshots/dispatch-queue.png',
+        'assets/screenshots/history-settings.png',
         'extension/background.js',
         'extension/_locales/en/messages.json',
         'extension/_locales/es/messages.json',
@@ -264,6 +332,7 @@ check('release archives match the current version and allowlists', () => {
         'extension/icons/icon-128.png',
         'extension/manifest.json',
         'extension/manifest.firefox.json',
+        'icons/icon.svg',
         'icons/icon-32.png',
         'icons/icon-192.png',
         'icons/icon-512.png',
@@ -284,11 +353,19 @@ check('release archives match the current version and allowlists', () => {
         'sw.js',
         'version.json'
     ].sort());
-    const stale = fs.readdirSync(path.join(root, 'dist')).filter((name) => name.endsWith('.zip') && ![
+    const expectedDist = [
         path.basename(chromeZip),
         path.basename(edgeZip),
         path.basename(firefoxZip),
-        path.basename(siteZip)
-    ].includes(name));
-    assert.deepEqual(stale, [], `stale archives: ${stale.join(', ')}`);
+        path.basename(siteZip),
+        path.basename(crx),
+        path.basename(userscript),
+        path.basename(checksums)
+    ].sort();
+    assert.deepEqual(fs.readdirSync(path.join(root, 'dist')).sort(), expectedDist, 'dist contains stale or missing files');
+    const checksumText = fs.readFileSync(checksums, 'utf8');
+    for (const name of expectedDist.filter((item) => item !== path.basename(checksums))) {
+        const digest = createHash('sha256').update(fs.readFileSync(path.join(root, 'dist', name))).digest('hex');
+        assert.match(checksumText, new RegExp(`^${digest}  ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'm'));
+    }
 });

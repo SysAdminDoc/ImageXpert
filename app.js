@@ -25,7 +25,7 @@ const Core = window.ImageXpertCore;
 const I18n = window.ImageXpertI18n;
 let activeLocale = I18n.getLocale(localStorage, navigator.language);
 I18n.apply(document, activeLocale);
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.3.1';
 const SEARCH_ENGINES = createEngineRegistry();
 const BUILTIN_ENGINE_IDS = Object.freeze(Object.keys(SEARCH_ENGINES));
 let customEngineManifest = { schemaVersion: 1, engines: [] };
@@ -253,7 +253,7 @@ function renderFileMetadata() {
         [tr('metadata.size'), formatBytes(currentFileMetadata.size, activeLocale)],
         [tr('metadata.dimensions'), currentFileMetadata.width && currentFileMetadata.height ? `${I18n.formatNumber(currentFileMetadata.width, activeLocale)} × ${I18n.formatNumber(currentFileMetadata.height, activeLocale)}` : tr('value.pending')],
         [tr('metadata.modified'), currentFileMetadata.lastModified ? I18n.formatDate(currentFileMetadata.lastModified, activeLocale) : tr('value.unknown')],
-        [tr('metadata.provenance'), `${currentProvenance.status}; signature ${currentProvenance.signatureValidity || 'unknown'}; trust ${currentProvenance.trust || 'unknown'} — ${currentProvenance.detail}`]
+        [tr('metadata.provenance'), `${currentProvenance.status}; signature ${currentProvenance.signatureValidity || 'unknown'}; trust ${currentProvenance.trust || 'unknown'}. ${currentProvenance.detail}`]
     ];
     for (const [label, value] of entries) {
         const card = document.createElement('div');
@@ -593,7 +593,7 @@ async function loadFromFile(file, skipAuto = false) {
     if (!file) { showToast('Select an image or video', '⚠️', true); return; }
     const validation = Core.validateFiles([file]);
     if (validation.rejected.length) {
-        showToast(`${file.name} — ${validation.rejected[0].reason}`, '⚠️', true);
+        showToast(`${file.name}: ${validation.rejected[0].reason}`, '⚠️', true);
         return;
     }
     if (file.type.startsWith('video/')) {
@@ -616,7 +616,7 @@ async function loadFromFiles(fileList) {
     const files = validation.accepted;
     if (validation.rejected.length) {
         const first = validation.rejected[0];
-        showToast(`${validation.rejected.length} file${validation.rejected.length > 1 ? 's were' : ' was'} skipped: ${first.name} — ${first.reason}`, '⚠️', true);
+        showToast(`${validation.rejected.length} file${validation.rejected.length > 1 ? 's were' : ' was'} skipped. ${first.name}: ${first.reason}`, '⚠️', true);
     }
     if (files.length === 0) { showToast('Drop image or video files', '⚠️', true); return; }
     if (files.length === 1) { await loadFromFile(files[0]); return; }
@@ -1106,7 +1106,7 @@ function caseImportPreview(payload) {
         '',
         `${activeLocale === 'es' ? 'Creado' : 'Created'}: ${I18n.formatDate(payload.createdAt, activeLocale, { dateStyle: 'medium', timeStyle: 'short' })}`,
         `${activeLocale === 'es' ? 'Origen' : 'Source'}: ${sourceLabel}`,
-        `${activeLocale === 'es' ? 'Motores' : 'Engines'}: ${I18n.formatList(payload.selectedEngines.map((id) => SEARCH_ENGINES[id]?.name || id), activeLocale) || '—'}`,
+        `${activeLocale === 'es' ? 'Motores' : 'Engines'}: ${I18n.formatList(payload.selectedEngines.map((id) => SEARCH_ENGINES[id]?.name || id), activeLocale) || (activeLocale === 'es' ? 'Ninguno' : 'None')}`,
         `${activeLocale === 'es' ? 'Registros de envío' : 'Dispatch records'}: ${I18n.formatNumber(payload.dispatches.length, activeLocale)}`
     ];
     if (payload.migrated) lines.push(activeLocale === 'es'

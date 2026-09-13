@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-09-13T23:20:54.797Z",
+  "browserPath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "root": "C:\\repos\\ImageXpert",
+  "demoRoot": "C:\\repos\\ImageXpert\\assets\\concepts\\2026-09-13-marketing\\demo",
+  "files": [
+    "baseline-workspace.png",
+    "baseline-analysis.png",
+    "baseline-batch-review.png",
+    "baseline-history-settings.png",
+    "baseline-workflow-help.png",
+    "baseline-mobile.png"
+  ],
+  "evidence": {
+    "title": "ImageXpert — Reverse Image Search",
+    "heading": "Trace an image across the open web",
+    "engineCount": 12,
+    "localOnlyVisible": true,
+    "testHooks": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
+}

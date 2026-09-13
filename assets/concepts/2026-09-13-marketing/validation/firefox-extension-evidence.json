@@ -1,0 +1,32 @@
+{
+  "verifiedAt": "2026-09-13T23:55:30.000Z",
+  "browserExecutable": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",
+  "mode": "headless temporary profile",
+  "sourceArchive": "dist/ImageXpert-Firefox-v1.3.1.zip",
+  "manifest": {
+    "resolvedName": "ImageXpert Companion",
+    "version": "1.3.1",
+    "manifestVersion": 3,
+    "extensionId": "imagexpert@sysadmindoc",
+    "minimumFirefoxVersion": "142.0",
+    "permissions": [
+      "contextMenus"
+    ],
+    "dataCollectionPermissions": {
+      "required": [
+        "none"
+      ]
+    }
+  },
+  "webExtLint": {
+    "errors": 0,
+    "notices": 0,
+    "warnings": 0
+  },
+  "temporaryInstall": {
+    "verified": true,
+    "profilePreference": "extensions.webextensions.uuids",
+    "runtimeUuid": "32976929-eefa-48dc-ab6c-ac8278b6c35d"
+  },
+  "visualSurface": "The companion has no popup or options page. Its only browser surface is a native image context-menu item."
+}

@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-09-13T23:55:08.914Z",
+  "browserPath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "root": "extracted:dist/ImageXpert-v1.3.1-site.zip",
+  "demoRoot": "assets/concepts/2026-09-13-marketing/demo",
+  "files": [
+    "exact-workspace.png",
+    "exact-analysis.png",
+    "exact-dispatch-queue.png",
+    "exact-batch-review.png",
+    "exact-history-settings.png",
+    "exact-workflow-help.png",
+    "exact-mobile.png"
+  ],
+  "evidence": {
+    "title": "ImageXpert | Private Reverse Image Search",
+    "heading": "Trace an image across the open web",
+    "engineCount": 12,
+    "localOnlyVisible": true,
+    "testHooks": true,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
+}

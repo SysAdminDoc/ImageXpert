@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ImageXpert Signal Aperture identity direction</title>
+  <desc id="desc">A six-segment aperture resolves toward a precise source point.</desc>
+  <g fill="#071015">
+    <path d="m256 54 78 44-78 135-78-135z"/>
+    <path d="m431 155 1 89-156 1 78-135z"/>
+    <path d="m431 357-77 45-78-136 156 1z"/>
+    <path d="m256 458-78-44 78-135 78 135z"/>
+    <path d="m81 357-1-89 156-1-78 135z"/>
+    <path d="m81 155 77-45 78 136-156-1z"/>
+  </g>
+  <g fill="#eafcff" transform="translate(256 256)">
+    <path d="m0-174 52 30-52 90-52-90z"/>
+    <path d="m151-87 1 60-104 1 52-90z"/>
+    <path d="m151 87-51 30-52-91 104 1z"/>
+    <path d="m0 174-52-30 52-90 52 90z"/>
+    <path d="m-151 87-1-60 104-1-52 90z"/>
+    <path d="m-151-87 51-30 52 91-104-1z"/>
+  </g>
+  <circle cx="256" cy="256" r="70" fill="#071015"/>
+  <circle cx="256" cy="256" r="34" fill="#35e9ad"/>
+</svg>

@@ -166,7 +166,7 @@
         'hashes.heading': 'Hashes',
         'hashes.calculating': 'Calculating…',
         'hashes.unavailable': 'Unavailable for this image',
-        'lifecycle.offline': 'Offline — local analysis and the cached shell remain available.',
+        'lifecycle.offline': 'Offline. Local analysis and the cached shell remain available.',
         'lifecycle.online': 'Connection restored.',
         'lifecycle.installing': 'A new ImageXpert version is downloading in the background.',
         'lifecycle.updateReady': 'Update ready. Save the current workspace and reload when convenient.',

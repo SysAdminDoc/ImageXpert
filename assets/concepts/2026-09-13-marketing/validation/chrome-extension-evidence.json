@@ -1,0 +1,19 @@
+{
+  "verifiedAt": "2026-09-13T23:55:10.434Z",
+  "browser": "chrome.exe",
+  "mode": "headless private profile",
+  "packageRoot": "extracted:dist/ImageXpert-Chrome-v1.3.1.zip",
+  "targetType": "service_worker",
+  "targetUrl": "chrome-extension://imkecbacjbdcfdefpglcpoodlbpfmlac/background.js",
+  "manifest": {
+    "name": "ImageXpert Companion",
+    "version": "1.3.1",
+    "manifestVersion": 3,
+    "permissions": [
+      "contextMenus"
+    ],
+    "defaultLocale": "en",
+    "serviceWorker": "background.js",
+    "runtimeId": "imkecbacjbdcfdefpglcpoodlbpfmlac"
+  }
+}

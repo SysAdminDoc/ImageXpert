@@ -1,8 +1,8 @@
 {
   "name": "ImageXpert",
   "short_name": "ImageXpert",
-  "version": "1.3.0",
-  "description": "Reverse image search hub with batch dispatch, local hashes, preprocessing, and companion right-click search.",
+  "version": "1.3.1",
+  "description": "Private reverse image search workspace with local analysis, batch review, and browser companions.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ImageXpert IX Path identity direction</title>
+  <desc id="desc">A geometric IX monogram built from crossing investigation paths.</desc>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M130 104h94M177 104v304M130 408h94" stroke="#071015" stroke-width="62"/>
+    <path d="M130 104h94M177 104v304M130 408h94" stroke="#eafcff" stroke-width="30"/>
+    <path d="M286 128 408 384M408 128 286 384" stroke="#071015" stroke-width="68"/>
+    <path d="M286 128 408 384M408 128 286 384" stroke="#35e9ad" stroke-width="34"/>
+  </g>
+  <rect x="322" y="222" width="70" height="70" rx="10" fill="#071015"/>
+  <rect x="339" y="239" width="36" height="36" rx="4" fill="#eafcff"/>
+</svg>

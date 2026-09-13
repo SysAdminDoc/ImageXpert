@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ImageXpert Origin Lens identity direction</title>
+  <desc id="desc">A broken search lens focuses on an offset origin tile.</desc>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <circle cx="230" cy="224" r="126" stroke="#071015" stroke-width="58" stroke-dasharray="610 182" transform="rotate(-34 230 224)"/>
+    <circle cx="230" cy="224" r="126" stroke="#35e9ad" stroke-width="30" stroke-dasharray="610 182" transform="rotate(-34 230 224)"/>
+    <path d="m320 314 98 98" stroke="#071015" stroke-width="68"/>
+    <path d="m320 314 98 98" stroke="#eafcff" stroke-width="34"/>
+  </g>
+  <path d="m184 224 46-46 46 46-46 46z" fill="#071015"/>
+  <path d="m204 224 26-26 26 26-26 26z" fill="#eafcff"/>
+  <rect x="336" y="72" width="72" height="72" rx="10" fill="#071015"/>
+  <rect x="352" y="88" width="40" height="40" rx="4" fill="#35e9ad"/>
+</svg>

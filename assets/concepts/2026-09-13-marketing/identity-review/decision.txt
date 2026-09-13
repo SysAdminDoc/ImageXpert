@@ -1,0 +1,18 @@
+ImageXpert identity decision
+
+Selected direction: Source Trace
+
+Source Trace combines four image-frame corners with a visible path between an origin tile and a resolved point. It communicates visual investigation without copying a search-engine mark. The silhouette survives at 16, 32, and 128 pixels, and its navy, ice, and mint construction stays legible on light and dark surfaces.
+
+The earlier camera-and-magnifier illustration is preserved under originals. It explains the category, but it becomes a dense blue square at extension size and does not match the product's mint interface.
+
+Other directions reviewed:
+
+1. Origin Lens is clear, but a magnifying glass is too common to own.
+2. Evidence Grid becomes visually quiet on dark surfaces and resembles an app launcher.
+3. IX Path reads as a monogram before it reads as an image tool.
+4. Signal Aperture is balanced but too close to a generic shutter or loading symbol.
+
+Production master: identity-review/selected-master.svg
+Production raster: identity-review/selected-master.png
+Repository mark: icons/icon.svg
