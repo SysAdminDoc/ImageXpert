@@ -4,6 +4,16 @@
 
 [![Version](https://img.shields.io/badge/version-v1.3.1-2ee6ad)](https://github.com/SysAdminDoc/ImageXpert/releases/tag/v1.3.1) [![License](https://img.shields.io/badge/license-MIT-69d6ff)](LICENSE) [![Platform](https://img.shields.io/badge/platform-web%20%7C%20browser-8da7b8)](https://sysadmindoc.github.io/ImageXpert/)
 
+<p align="center">
+  <a href="https://ko-fi.com/X8K126YVER">
+    <img height="42" src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Buy me a coffee on Ko-fi" />
+  </a>
+</p>
+
+<p align="center">
+  <sub><em>If this project helps you, a coffee helps me keep working on it.</em></sub>
+</p>
+
 [Open ImageXpert](https://sysadmindoc.github.io/ImageXpert/) · [Download the latest release](https://github.com/SysAdminDoc/ImageXpert/releases/latest) · [See what's changed](CHANGELOG.md)
 
 ImageXpert is a private reverse image search workspace that runs in your browser. Drop in a photo, inspect its local fingerprints, then choose where to search. The original file stays on your device unless you explicitly authorize a temporary public upload.
